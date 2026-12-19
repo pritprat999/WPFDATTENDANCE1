@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Woking Panda Frying Dragon: Staff Attendance & Salary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12403C">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EBEFED;--card:#fff;--ink:#14201F;--mute:#586967;--line:#D3DBD9;--red:#C8312B;--teal:#12403C;--ok:#1E7A4C;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1918;--card:#172524;--ink:#E7EFED;--mute:#93A6A3;--line:#2A3B39;--red:#E5554E;--teal:#2F7F77;--ok:#5CCB92;--on:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1918;--card:#172524;--ink:#E7EFED;--mute:#93A6A3;--line:#2A3B39;--red:#E5554E;--teal:#2F7F77;--ok:#5CCB92;--on:#fff;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 'Public Sans',system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3,.clk{font-family:'Bricolage Grotesque','Public Sans',system-ui,sans-serif;margin:0}
+main{max-width:540px;margin:0 auto;padding:16px 16px 104px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+h2{font-size:22px;margin:4px 0 12px}h3{font-size:17px;margin:18px 0 8px}
+.mute{color:var(--mute);font-size:14px}
+.clk{font-size:60px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.cam{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#0b1413;outline:5px solid var(--ring,var(--red));outline-offset:-1px;margin:14px 0}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;color:#dfe9e7;padding:20px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 15px 'Public Sans',sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:7px}
+.btn{border:0;border-radius:14px;padding:13px 18px;font:600 16px 'Public Sans',sans-serif;min-height:48px;cursor:pointer;background:var(--teal);color:var(--on)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.punch{width:100%;font-size:20px;min-height:64px;border-radius:18px;margin-top:12px;background:var(--red)}
+.punch.out{background:var(--teal)}
+.punch:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:400 16px 'Public Sans',sans-serif;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}.li .g{flex:1;min-width:0}
+.li img{width:56px;height:42px;object-fit:cover;border-radius:8px;background:var(--line)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ok);color:#fff}.tag.out{background:var(--teal)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat b{display:block;font:700 20px 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.net{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;margin-top:10px}
+.net b{font:700 26px 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.tot{background:var(--teal);color:var(--on);border-color:var(--teal)}.tot .mute{color:#cfe3e0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;z-index:5}
+nav button{flex:1;border:0;background:transparent;color:var(--mute);font:600 14px 'Public Sans',sans-serif;min-height:48px;border-radius:12px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90%;text-align:center}
+#toast[hidden]{display:none}
+.scroll{overflow-x:auto}
+.btn.punch.miss{background:#8a1f1a}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+#modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:520px;max-height:90%;overflow:auto;margin-bottom:env(safe-area-inset-bottom,0px)}
+.who{margin:10px 0 16px}.who b{font:700 28px 'Bricolage Grotesque',sans-serif}
+.cam .msg[hidden]{display:none}
+.brand{margin:0 0 16px;padding-bottom:12px;border-bottom:2px solid var(--red)}
+.brand b{display:block;font:700 22px/1.15 'Bricolage Grotesque','Public Sans',system-ui,sans-serif}
+.brand span{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:170px}
+textarea{min-height:64px;font-size:16px}
+.dt{margin-top:8px;font-size:14px;white-space:pre-line;word-break:break-word}
+@media (prefers-reduced-motion:no-preference){.punch,.chip{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><b>Woking Panda Frying Dragon</b><span>Premiere outlet, Dahisar Kandarpada</span></header>
+<section id="t-punch">
+  <div class="mute" id="dt"></div>
+  <div class="clk" id="clk">--:--</div>
+  <div class="cam" id="cam"><video id="v" autoplay playsinline muted></video><div class="msg" id="cm" hidden></div></div>
+  <div class="mute" style="margin-bottom:8px">Who is punching?</div>
+  <div class="chips" id="chips"></div>
+  <div id="st" class="mute" style="margin-top:10px"></div>
+  <button class="btn punch" id="go" disabled>Punch in</button>
+  <input type="file" id="f" accept="image/*" capture="user" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1" aria-hidden="true">
+  <h3>Clocked in now</h3>
+  <div class="card" id="on"></div>
+  <h3>Punches since 7 am</h3>
+  <div class="card" id="today"></div>
+</section>
+
+<section id="t-lock" hidden></section>
+<section id="t-req" hidden>
+  <h2>Missed punch-out requests</h2>
+  <div id="reqs"></div>
+</section>
+<section id="t-staff" hidden>
+  <h2>Staff</h2>
+  <div class="card" id="slist"></div>
+  <div class="card">
+    <h3 style="margin-top:0" id="fh">Add staff member</h3>
+    <label for="ne">Employee ID (automatic)</label><input id="ne" readonly>
+    <label for="nn">Name</label><input id="nn" autocomplete="off">
+    <label for="nr">Role</label><input id="nr" placeholder="Cook, waiter, cashier…" autocomplete="off">
+    <div class="row">
+      <div><label for="np">Paid</label><select id="np"><option value="monthly">Monthly</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div>
+      <div><label for="na" id="nal">Monthly salary (₹)</label><input id="na" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <label for="ns">Shift</label><select id="ns"></select>
+    <p class="mute">Pick a standard 9-hour slot or one of your own shifts. Create new shifts in the Shifts card below.</p>
+    <h3>Employment</h3>
+    <div class="row"><div><label for="nh">Hiring date</label><input id="nh" type="date"></div><div><label for="nd">Date of birth</label><input id="nd" type="date"></div></div>
+    <label for="nb">Blood group</label><select id="nb"><option value="">Not set</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+    <h3>Government ID</h3>
+    <div class="row"><div><label for="gt">ID type</label><select id="gt"><option value="">Not set</option><option>Aadhaar</option><option>PAN</option><option>Voter ID</option><option>Driving licence</option><option>Passport</option><option>Other</option></select></div><div><label for="gn">ID number</label><input id="gn" autocomplete="off"></div></div>
+    <h3>Bank account</h3>
+    <label for="bh">Account holder name</label><input id="bh" autocomplete="off">
+    <label for="bn">Bank name</label><input id="bn" autocomplete="off">
+    <div class="row"><div><label for="ba">Account number</label><input id="ba" inputmode="numeric" autocomplete="off"></div><div><label for="bi">IFSC code</label><input id="bi" autocapitalize="characters" autocomplete="off"></div></div>
+    <h3>Address</h3>
+    <label for="ac">Current address</label><textarea id="ac"></textarea>
+    <label for="ap">Permanent address</label><textarea id="ap"></textarea>
+    <button class="btn ghost sm" style="margin-top:8px" data-a="sameadr">Same as current address</button>
+    <h3>Emergency contact</h3>
+    <div class="row"><div><label for="en">Contact name</label><input id="en" autocomplete="off"></div><div><label for="ep">Phone number</label><input id="ep" type="tel" inputmode="tel" autocomplete="off"></div></div>
+    <button class="btn" style="width:100%;margin-top:14px" data-a="add" id="fb">Add staff member</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="cancel" id="fc" hidden>Cancel editing</button>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Shifts</h3>
+    <p class="mute">The standard 9-hour slots (every hour from 7 am, last one 5 pm to 2 am) are always available. Add your own shifts here, including split shifts with up to 3 parts.</p>
+    <div id="shl"></div>
+    <h3 id="sfh">New shift</h3>
+    <label for="sn">Shift name</label><input id="sn" placeholder="Lunch and dinner" autocomplete="off">
+    <div class="row"><div><label for="t1a">Part 1 from</label><input id="t1a" type="time"></div><div><label for="t1b">Part 1 to</label><input id="t1b" type="time"></div></div>
+    <div class="row"><div><label for="t2a">Part 2 from (optional)</label><input id="t2a" type="time"></div><div><label for="t2b">Part 2 to</label><input id="t2b" type="time"></div></div>
+    <div class="row"><div><label for="t3a">Part 3 from (optional)</label><input id="t3a" type="time"></div><div><label for="t3b">Part 3 to</label><input id="t3b" type="time"></div></div>
+    <label for="sm">Minimum hours before punch-out (optional)</label><input id="sm" type="number" inputmode="decimal" min="0.5" step="0.25" placeholder="Automatic">
+    <p class="mute">Example: 11:00 to 15:00 and 19:00 to 00:00. A part that ends at midnight or later runs into the next day. Automatic means 75% of the shortest part, up to 4.5 hours.</p>
+    <button class="btn" style="width:100%;margin-top:6px" data-a="saveshift" id="sfb">Save shift</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="cancelshift" id="sfc" hidden>Cancel editing</button>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Pay rules</h3>
+    <div class="row3">
+      <div><label for="s1">Shift hours</label><input id="s1" type="number" inputmode="decimal" min="1" data-s="std"></div>
+      <div><label for="s2">Overtime ×</label><input id="s2" type="number" inputmode="decimal" step=".25" min="1" data-s="ot"></div>
+      <div><label for="s3">Days / month</label><input id="s3" type="number" inputmode="numeric" min="1" max="31" data-s="days"></div></div><div class="row" style="margin-top:4px"><div><label for="s4">Salary period starts on day</label><input id="s4" type="number" inputmode="numeric" min="1" max="28" data-s="start"></div><div><label for="s5">Pay day (next month)</label><input id="s5" type="number" inputmode="numeric" min="1" max="28" data-s="pay"></div>
+    </div>
+    <p class="mute">A day counts as full at 75% of shift hours and half at 40%. Hours beyond the shift are overtime. Night shifts count toward the day they started.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Owner PIN and backup</h3>
+    <p class="mute">Records are stored only in this phone’s browser. Copy a backup now and then. Backups include staff details such as ID and bank numbers, pay rules, advances and punch times, but not photos. Keep the backup text private.</p>
+    <div class="row3"><button class="btn ghost sm" data-a="chpin">Owner PIN</button><button class="btn ghost sm" data-a="mgrpin">Manager PIN</button><button class="btn ghost sm" data-a="lock">Lock now</button></div>
+    <p class="mute">The manager PIN opens only the Requests tab, so the manager can approve missed punch-outs without seeing salaries or staff details.</p>
+    <label for="bk">Backup text</label><textarea id="bk" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="bkcopy">Create and copy backup</button><button class="btn ghost sm" data-a="bkrest">Restore from text</button></div>
+  </div>
+</section>
+
+<section id="t-rep" hidden>
+  <h2>Salary report</h2>
+  <label for="mo" style="margin-top:0">Salary month</label><input id="mo" type="month">
+  <div id="rep" style="margin-top:14px"></div>
+</section>
+</main>
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div id="toast" hidden></div>
+<nav role="tablist">
+  <button role="tab" data-tab="punch" aria-selected="true">Punch</button>
+  <button role="tab" data-tab="req" id="nvq" aria-selected="false">Requests</button>
+  <button role="tab" data-tab="staff" aria-selected="false">Staff</button>
+  <button role="tab" data-tab="rep" aria-selected="false">Salary</button>
+</nav>
+
+<script>
+const K='punchclock-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Math.round(n||0));
+const fT=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const fD=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const ym=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+let S={staff:[],punches:[],set:{std:8,ot:1.5,days:26},adj:{},pin:null},store=true,sel=null,tab='punch',stream=null,unlocked=false,editId=null,fails=0,until=0,mode='',openId=null,role='';
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){store=false}
+S.set=Object.assign({std:8,ot:1.5,days:26,start:1,pay:10},S.set);S.adv=S.adv||[];S.reqs=S.reqs||[];S.shifts=S.shifts||[];fixEids();if(S.set.shiftv!==2){S.set.std=9;S.set.shiftv=2}
+function save(){if(!store)return;for(let i=0;i<500;i++){try{localStorage.setItem(K,JSON.stringify(S));return}catch(e){const p=S.punches.find(x=>x.ph);if(!p)return;delete p.ph}}}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---- calculations ---- */
+function sessions(sid){
+  const out=[],miss=[];let open=null;
+  const settle=o=>{const r=reqFor(o.id);if(r&&r.status==='approved')out.push({a:o.t,b:r.t,fixed:true});else miss.push({a:o.t,id:o.id})};
+  for(const p of S.punches){
+    if(p.sid!==sid)continue;
+    if(p.type==='in'){if(open)settle(open);open=p}
+    else if(open){out.push({a:open.t,b:p.t});open=null}
+  }
+  if(open){const r=reqFor(open.id);if(r&&r.status==='approved'){out.push({a:open.t,b:r.t,fixed:true});open=null}}
+  return{out,open,miss}
+}
+function calc(st,m){
+  const days={};const P=period(m),Q=sessions(st.id),miss=Q.miss.filter(x=>x.a>=P.a&&x.a<P.b).length+(Q.open&&isStale(Q.open,st)&&Q.open.t>=P.a&&Q.open.t<P.b?1:0);for(const s of Q.out){if(s.a<P.a||s.a>=P.b)continue;const k=new Date(s.a).toDateString();days[k]=(days[k]||0)+(s.b-s.a)/36e5}
+  const{ot,days:wd}=S.set,sd=shiftDef(st.shift),std=sd&&sd.custom?sd.hours:S.set.std;let full=0,hrs=0,otH=0;
+  for(const h of Object.values(days)){hrs+=h;full+=h>=std*.75?1:h>=std*.4?.5:0;otH+=Math.max(0,h-std)}
+  const hr=st.type==='hourly'?st.rate:st.type==='daily'?st.rate/std:st.rate/wd/std;
+  const base=st.type==='hourly'?hrs*st.rate:st.type==='daily'?full*st.rate:full*st.rate/wd;
+  const otPay=st.noOt?0:(st.type==='hourly'?otH*hr*(ot-1):otH*hr*ot);
+  const other=+S.adj[m+'|'+st.id]||0,adv=advOf(st.id,m),ded=other+adv,gross=base+otPay;
+  return{full,hrs,otH,base,otPay,gross,other,adv,ded,miss,net:gross-ded};
+}
+
+function natMsg(err){return`<b>Live preview unavailable${err?' ('+esc(err)+')':''}</b><span>Pick your name, then open the phone camera to take the photo.</span><button class="btn" id="nat" style="background:var(--red)">Open phone camera</button><button class="btn ghost sm" id="retry" style="color:#fff;border-color:#9fc4bf">Try live preview again</button>`}
+/* ---- camera ---- */
+function camMsg(html){const c=$('#cm');c.innerHTML=html||'';c.hidden=!html}
+async function startCam(){
+  if(stream)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camMsg(natMsg());return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('#v').srcObject=stream;camMsg('')}
+  catch(e){stream=null;camMsg(natMsg(e&&e.name))}
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('#v').srcObject=null}}
+function stamp(src,w,h,label){
+  const W=160,H=Math.round(W*h/w),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.drawImage(src,0,0,W,H);x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-16,W,16);x.fillStyle='#fff';x.font='11px sans-serif';x.fillText(label,5,H-4);
+  return c.toDataURL('image/jpeg',.55);
+}
+const label=()=>{const d=new Date();return fD(d)+' '+fT(d)};
+
+/* ---- punch ---- */
+function status(){const st=S.staff.find(s=>s.id===sel);return st?Object.assign({st},state(sel)):null}
+function renderPunch(){
+  $('#chips').innerHTML=S.staff.length?S.staff.map(s=>{const k=state(s.id).k;return`<button class="chip" aria-pressed="${s.id===sel}" data-sel="${s.id}">${k==='in'?'<i></i>':k==='miss'?'<i style="background:var(--red)"></i>':''}${esc(s.name)}</button>`}).join(''):'<span class="mute">No staff yet. Add your team in the Staff tab.</span>';
+  const s=status(),b=$('#go');let ring='var(--red)';
+  b.disabled=false;b.className='btn punch';
+  if(!s){$('#st').textContent=S.staff.length?'Pick a name to continue.':'';b.disabled=true;b.textContent='Punch in'}
+  else if(s.k==='miss'){b.className='btn punch miss';b.textContent='Raise missed punch-out request';$('#st').innerHTML=`<b style="color:var(--red)">${esc(s.st.name)} did not punch out.</b> Punched in ${fWhen(s.o.t)}. Raise a request before punching in again.`}
+  else if(s.k==='in'){
+    ring='var(--teal)';b.className='btn punch out';const mo=minOutOf(s.st),left=mo-s.el;
+    if(left>0){b.disabled=true;b.textContent='Punch out at '+fT(s.o.t+mo)}else b.textContent='Punch out';
+    $('#st').textContent=`${s.st.name} has been in since ${fWhen(s.o.t)} (${dur(s.el)}).`+(left>0?` Punch-out opens after ${mo/MS_H} hours.`:'');
+  }else{
+    b.textContent='Punch in';
+    $('#st').textContent=s.r?`${s.st.name}: the missed punch-out request is ${s.r.status}. That day counts only if the manager approves it.`:`${s.st.name} is currently out.`+(s.st.shift?' Shift '+slotLabel(s.st.shift)+'.':'');
+    const blk=inBlock(s.st);if(blk){b.disabled=true;b.textContent='Punch-in closed';$('#st').textContent=blk}
+  }
+  $('#cam').style.setProperty('--ring',ring);
+  const on=S.staff.map(x=>({x,s:state(x.id)})).filter(y=>y.s.o);
+  $('#on').innerHTML=on.length?on.map(({x,s})=>{
+    const tag=s.k==='in'?'<span class="tag">In</span>':s.k==='miss'?'<span class="tag" style="background:var(--red)">Missed punch-out</span>':'<span class="tag" style="background:var(--mute)">Request '+esc(s.r.status)+'</span>';
+    return`<div class="li"><div class="g"><b>${esc(x.name)}</b> <span class="mute">${esc(x.eid||'')}</span><div class="mute">In ${fWhen(s.o.t)}, ${dur(Date.now()-s.o.t)} so far</div></div>${tag}</div>`}).join(''):'<span class="mute">Nobody is clocked in.</span>';
+  const td=S.punches.filter(p=>p.t>=bizStart()).reverse();
+  $('#today').innerHTML=td.length?td.map(p=>row(p,false)).join(''):'<span class="mute">Nothing yet since 7 am.</span>';
+  navBadge();
+}
+function row(p,del){const n=(S.staff.find(s=>s.id===p.sid)||{name:'Removed'}).name;
+  return`<div class="li">${p.ph?`<img src="${p.ph}" alt="Photo of ${esc(n)}">`:'<img alt="">'}<div class="g"><b>${esc(n)}</b><div class="mute">${fD(p.t)}, ${fT(p.t)}</div></div><span class="tag ${p.type}">${p.type==='in'?'In':'Out'}</span>${del?`<button class="btn ghost sm" data-delp="${p.id}">Delete</button>`:''}</div>`}
+function commit(ph){
+  const s=status();if(!s)return;
+  if(s.k==='miss'){toast('Raise the missed punch-out request first.');return}
+  if(s.k==='in'&&s.el<minOutOf(s.st)){toast('Punch-out opens at '+fT(s.o.t+minOutOf(s.st))+'.');return}
+  if(s.k==='out'){const blk=inBlock(s.st);if(blk){toast(blk);return}}
+  const last=[...S.punches].reverse().find(p=>p.sid===sel);
+  if(last&&Date.now()-last.t<15000){toast('Already punched a moment ago.');return}
+  const type=s.k==='in'?'out':'in';
+  S.punches.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),sid:sel,t:Date.now(),type,ph});save();renderPunch();
+  toast(`${s.st.name} punched ${type} at ${fT(Date.now())}`);
+}
+function go(){
+  const v=$('#v');
+  if(stream&&v.videoWidth){commit(stamp(v,v.videoWidth,v.videoHeight,label()))}
+  else $('#f').click();
+}
+$('#f').addEventListener('change',e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{commit(stamp(img,img.width,img.height,label()));URL.revokeObjectURL(u)};
+  img.onerror=()=>toast('Couldn’t read that photo. Try again.');img.src=u;
+});
+
+/* ---- staff ---- */
+const rl={monthly:'Monthly salary (₹)',daily:'Daily wage (₹)',hourly:'Hourly rate (₹)'};
+function renderStaff(){
+  $('#slist').innerHTML=S.staff.length?S.staff.map(s=>`<div class="li"><div class="g"><b>${esc(s.name)}</b> <span class="mute">${esc(s.eid||'')}</span><div class="mute">${esc(s.role||'Staff')}: ${inr(s.rate)} ${s.type==='monthly'?'per month':s.type==='daily'?'per day':'per hour'}</div>${openId===s.id?detail(s):''}</div><div class="acts"><button class="btn ghost sm" data-dt="${s.id}">${openId===s.id?'Hide':'Details'}</button><button class="btn ghost sm" data-ed="${s.id}">Edit</button><button class="btn ghost sm" data-ot="${s.id}">${s.noOt?'No overtime':'Overtime on'}</button><button class="btn danger sm" data-rm="${s.id}">Remove</button></div></div>`).join(''):'<span class="mute">No staff added yet.</span>';
+  $('#s1').value=S.set.std;$('#s2').value=S.set.ot;$('#s3').value=S.set.days;renderShifts();$('#s4').value=S.set.start;$('#s5').value=S.set.pay;if(!editId){$('#ne').value=peekEid();if(!$('#nh').value)$('#nh').value=fI(Date.now())}
+}
+function addStaff(){
+  const n=$('#nn').value.trim(),r=+$('#na').value;
+  if(!n){toast('Enter a name.');return}if(!(r>0)){toast('Enter the pay amount.');return}
+  const x=extraFields();if(!x)return;
+  if(editId){Object.assign(S.staff.find(y=>y.id===editId),{name:n,role:$('#nr').value.trim(),type:$('#np').value,rate:r},x)}else S.staff.push(Object.assign({id:Date.now().toString(36),eid:nextEid(),name:n,role:$('#nr').value.trim(),type:$('#np').value,rate:r},x));save();
+  const was=editId;endEdit();renderStaff();toast(was?n+' updated':n+' added');
+}
+
+/* ---- shifts, punch rules, missed punch-out requests ---- */
+const MS_H=36e5,MIN_OUT=4.5*MS_H;
+const staleAfter=()=>((S.set.std||9)+3)*MS_H;
+const rankOf=()=>role==='owner'?2:role==='manager'?1:0;
+const hh=h=>{h=((h%24)+24)%24;return(h%12||12)+':00 '+(h<12?'am':'pm')};
+const hm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return(h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' am':' pm')};
+function shiftDef(v){
+  if(v===''||v==null)return null;
+  if(/^\d+$/.test(String(v))){const h=+v,l=hh(h)+' to '+hh(h+9);return{custom:false,segs:[{a:h*60,len:540}],hours:S.set.std||9,minh:4.5,parts:l,label:l}}
+  const c=S.shifts.find(x=>'c'+x.id===v);if(!c)return null;
+  const hrs=c.segs.reduce((t,g)=>t+g.len,0)/60,short=Math.min(...c.segs.map(g=>g.len))/60;
+  const parts=c.segs.map(g=>hm(g.a)+' to '+hm(g.a+g.len)).join(' and ');
+  return{custom:true,segs:c.segs,hours:hrs,minh:c.minh>0?c.minh:Math.min(4.5,Math.floor(short*3)/4),parts,label:c.name+': '+parts};
+}
+const slotLabel=v=>{const d=shiftDef(v);return d?d.label:''};
+const minOutOf=st=>{const d=shiftDef(st.shift);return(d?d.minh:4.5)*MS_H};
+function segEnd(st,t){
+  const d=shiftDef(st.shift);if(!d)return null;const n=new Date(t);
+  for(const g of d.segs)for(const off of[-1,0,1]){
+    const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()+off,0,g.a).getTime();
+    if(t>=a-EARLY&&t<a+g.len*60000)return a+g.len*60000;
+  }
+  return null;
+}
+const dur=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+function fWhen(t){const d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);return(d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':fD(t))+', '+fT(t)}
+function bizStart(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth(),n.getDate(),7);if(n<b)b.setDate(b.getDate()-1);return b.getTime()}
+function reqFor(id){return S.reqs.find(r=>r.inId===id)}
+const EARLY=MS_H;
+function bizDay(t){const d=new Date(t);d.setHours(d.getHours()-7);return d.toDateString()}
+function isStale(o,st){const e=st?segEnd(st,o.t):null,lim=e!=null?e+3*MS_H:o.t+staleAfter();return Date.now()>lim||bizDay(o.t)!==bizDay(Date.now())}
+function shiftWin(st){
+  const d=shiftDef(st.shift);if(!d)return{ok:true};
+  const n=new Date(),now=n.getTime();let next=Infinity;
+  for(const g of d.segs)for(const off of[-1,0,1]){
+    const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()+off,0,g.a).getTime();
+    if(now>=a-EARLY&&now<a+g.len*60000)return{ok:true};
+    if(a-EARLY>now)next=Math.min(next,a-EARLY);
+  }
+  return{ok:false,opens:next};
+}
+function inBlock(st){const w=shiftWin(st);return w.ok?'':`${st.name}: punch-in is closed outside the shift (${slotLabel(st.shift)}). It opens ${fWhen(w.opens)}.`}
+function state(sid){
+  const o=sessions(sid).open;if(!o)return{k:'out'};
+  const r=reqFor(o.id),el=Date.now()-o.t;
+  if(isStale(o,S.staff.find(x=>x.id===sid)))return r?{k:'out',o,r}:{k:'miss',o,el};
+  return{k:'in',o,el};
+}
+function navBadge(){const n=S.reqs.filter(r=>r.status==='pending').length,b=$('#nvq');if(b)b.textContent='Requests'+(n?' ('+n+')':'')}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true;$('#mbox').innerHTML=''}
+function pressGo(){
+  const s=status();if(!s)return;
+  if(s.k==='miss'){openMiss(s);return}
+  if(s.k==='in'&&s.el<minOutOf(s.st)){toast('Punch-out opens at '+fT(s.o.t+minOutOf(s.st))+'.');return}
+  if(s.k==='out'){const blk=inBlock(s.st);if(blk){toast(blk);return}}
+  const act=s.k==='in'?'punch out':'punch in';
+  modal(`<h2 style="margin:0">Is this you?</h2><div class="who"><b>${esc(s.st.name)}</b><div class="mute">${esc(s.st.eid||'')}${s.st.role?', '+esc(s.st.role):''}${s.st.shift?'<br>Shift '+slotLabel(s.st.shift):''}</div></div><button class="btn punch${s.k==='in'?' out':''}" data-a="yes" style="margin-top:0">Yes, ${act} as ${esc(s.st.name)}</button><button class="btn ghost" style="width:100%;margin-top:10px" data-a="no">No, choose again</button>`);
+}
+function openMiss(s){
+  const o=s.o,now=Date.now(),dv=t=>fI(t)+'T'+fH(t),def=Math.min(now,o.t+(S.set.std||9)*MS_H);
+  modal(`<h2 style="margin:0 0 6px">Missed punch-out</h2><p class="mute" style="margin:0">${esc(s.st.name)} punched in ${fWhen(o.t)} and did not punch out. Enter when you left and why. The manager must approve it, otherwise that day counts as absent.</p><label for="mt">Punch-out time</label><input id="mt" type="datetime-local" min="${dv(o.t)}" max="${dv(now)}" value="${dv(def)}"><label for="mr">Reason</label><textarea id="mr" placeholder="Why was the punch-out missed?"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="sendmiss">Send request to manager</button><button class="btn ghost" style="width:100%;margin-top:10px" data-a="no">Cancel</button>`);
+}
+function sendMiss(){
+  const s=status();if(!s||s.k!=='miss'){closeModal();return}
+  const v=$('#mt').value,t=new Date(v).getTime(),why=$('#mr').value.trim();
+  if(!v||isNaN(t)){toast('Enter the punch-out time.');return}
+  if(t<=s.o.t){toast('Punch-out must be after the punch-in.');return}
+  if(t>Date.now()+6e4){toast('Punch-out can’t be in the future.');return}
+  if(why.length<3){toast('Enter the reason.');return}
+  S.reqs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),sid:sel,inId:s.o.id,inT:s.o.t,t,reason:why,status:'pending',at:Date.now()});
+  save();closeModal();renderPunch();toast('Request sent to the manager. You can punch in now.');
+}
+function renderReq(){
+  const L=[...S.reqs].sort((a,b)=>b.at-a.at),pend=L.filter(r=>r.status==='pending'),done=L.filter(r=>r.status!=='pending').slice(0,15);
+  const who=r=>{const s=S.staff.find(x=>x.id===r.sid)||{name:'Removed',eid:''};return`<b>${esc(s.name)}</b> <span class="mute">${esc(s.eid||'')}</span>`};
+  const body=r=>`<div class="mute" style="margin-top:6px">Punched in: ${fWhen(r.inT)}<br>Requested punch-out: ${fWhen(r.t)} (${((r.t-r.inT)/MS_H).toFixed(1)} h)</div><p style="margin:8px 0">${esc(r.reason)}</p>`;
+  let h='<p class="mute">A request that is not approved counts as absence for that day.</p>';
+  h+=pend.length?pend.map(r=>`<div class="card">${who(r)}${body(r)}<div class="row"><button class="btn" data-rq="ok:${r.id}">Approve</button><button class="btn danger" data-rq="no:${r.id}">Reject</button></div></div>`).join(''):'<div class="card mute">No pending requests.</div>';
+  if(done.length)h+='<h3>Decided</h3>'+done.map(r=>`<div class="card">${who(r)}${body(r)}<span class="tag" style="background:${r.status==='approved'?'var(--ok)':'var(--red)'}">${r.status==='approved'?'Approved':'Rejected, counted as absent'}</span> <span class="mute">by ${esc(r.by||'')}, ${fD(r.dt||r.at)}</span><div style="margin-top:8px"><button class="btn ghost sm" data-rq="re:${r.id}">Reopen</button></div></div>`).join('');
+  $('#reqs').innerHTML=h;navBadge();
+}
+function decide(v){
+  const[a,id]=v.split(':'),r=S.reqs.find(x=>x.id===id);if(!r||rankOf()<1)return;
+  r.status=a==='ok'?'approved':a==='no'?'rejected':'pending';
+  if(a==='re'){delete r.by;delete r.dt}else{r.by=role==='owner'?'Owner':'Manager';r.dt=Date.now()}
+  save();renderReq();toast(a==='ok'?'Approved':a==='no'?'Rejected, counted as absent':'Reopened');
+}
+
+/* ---- custom shifts ---- */
+let shEdit=null;
+const pt=v=>{if(!v)return null;const[h,m]=v.split(':').map(Number);return h*60+m};
+const tm=m=>{m=((m%1440)+1440)%1440;return pad2(Math.floor(m/60))+':'+pad2(m%60)};
+function fillShiftSelect(){
+  const sl=$('#ns'),cur=sl.value;
+  sl.innerHTML='<option value="">Not assigned</option><optgroup label="Standard 9-hour slots">'+Array.from({length:11},(_,i)=>`<option value="${7+i}">${slotLabel(7+i)}</option>`).join('')+'</optgroup>'+(S.shifts.length?'<optgroup label="Your shifts">'+S.shifts.map(x=>`<option value="c${x.id}">${esc(slotLabel('c'+x.id))}</option>`).join('')+'</optgroup>':'');
+  sl.value=cur;
+}
+function renderShifts(){
+  $('#shl').innerHTML=S.shifts.length?S.shifts.map(x=>{const d=shiftDef('c'+x.id),n=S.staff.filter(y=>y.shift==='c'+x.id).length;return`<div class="li"><div class="g"><b>${esc(x.name)}</b><div class="mute">${esc(d.parts)}. ${d.hours} h a day, punch-out after ${d.minh} h. Staff: ${n}</div></div><div class="acts"><button class="btn ghost sm" data-she="${x.id}">Edit</button><button class="btn danger sm" data-shd="${x.id}">Delete</button></div></div>`}).join(''):'<p class="mute">No shifts of your own yet.</p>';
+  fillShiftSelect();
+}
+function endShEdit(){shEdit=null;['#sn','#sm','#t1a','#t1b','#t2a','#t2b','#t3a','#t3b'].forEach(i=>$(i).value='');$('#sfh').textContent='New shift';$('#sfb').textContent='Save shift';$('#sfc').hidden=true}
+function editShift(id){
+  const x=S.shifts.find(y=>y.id===id);if(!x)return;shEdit=id;endShEdit();shEdit=id;
+  $('#sn').value=x.name;$('#sm').value=x.minh||'';
+  x.segs.forEach((g,i)=>{$('#t'+(i+1)+'a').value=tm(g.a);$('#t'+(i+1)+'b').value=tm(g.a+g.len)});
+  $('#sfh').textContent='Edit '+x.name;$('#sfb').textContent='Save changes';$('#sfc').hidden=false;$('#sfh').scrollIntoView({block:'start'});$('#sn').focus();
+}
+function saveShift(){
+  const name=$('#sn').value.trim(),segs=[];
+  for(const i of[1,2,3]){
+    const a=pt($('#t'+i+'a').value),b=pt($('#t'+i+'b').value);
+    if(a==null&&b==null)continue;
+    if(a==null||b==null){toast('Fill both times for part '+i+'.');return}
+    const len=(((b-a)%1440)+1440)%1440;
+    if(len===0){toast('Part '+i+' needs different start and end times.');return}
+    if(len>720){toast('Part '+i+' is longer than 12 hours.');return}
+    segs.push({a,len});
+  }
+  if(!name){toast('Enter a shift name.');return}
+  if(!segs.length){toast('Add at least one part.');return}
+  for(let i=0;i<segs.length;i++)for(let j=i+1;j<segs.length;j++){
+    const x=segs[i],y=segs[j];
+    if((((y.a-x.a)%1440)+1440)%1440<x.len||(((x.a-y.a)%1440)+1440)%1440<y.len){toast('Parts '+(i+1)+' and '+(j+1)+' overlap.');return}
+  }
+  const mh=+$('#sm').value||0;
+  if(mh>Math.min(...segs.map(g=>g.len))/60){toast('Minimum hours can’t be longer than the shortest part.');return}
+  const o={id:shEdit||Date.now().toString(36),name,segs,minh:mh>0?mh:0};
+  if(shEdit)Object.assign(S.shifts.find(y=>y.id===shEdit),o);else S.shifts.push(o);
+  save();endShEdit();renderShifts();toast('Shift saved');
+}
+function delShift(id,b){
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Delete'}},3000);return}
+  S.shifts=S.shifts.filter(x=>x.id!==id);S.staff.forEach(y=>{if(y.shift==='c'+id)y.shift=''});
+  if(shEdit===id)endShEdit();save();renderShifts();toast('Shift deleted');
+}
+
+/* ---- staff details ---- */
+function fixEids(){
+  const okE=/^WPFD-DAH-(\d+)$/,hi=S.staff.reduce((m,s)=>{const x=okE.exec(s.eid||'');return x?Math.max(m,+x[1]):m},0);
+  S.seq=S.eidv===2?Math.max(S.seq||0,hi):hi;S.eidv=2;
+  S.staff.forEach(s=>{if(!okE.test(s.eid||''))s.eid=nextEid()});
+}
+function nextEid(){S.seq=(S.seq||0)+1;return'WPFD-DAH-'+String(S.seq).padStart(3,'0')}
+function peekEid(){return'WPFD-DAH-'+String((S.seq||0)+1).padStart(3,'0')}
+const XF=[['#ns','shift'],['#nh','hired'],['#nd','dob'],['#nb','blood'],['#gt','gt'],['#gn','gn'],['#bh','bh'],['#bn','bn'],['#ba','ba'],['#bi','bi'],['#ac','ac'],['#ap','ap'],['#en','en'],['#ep','ep']];
+function fillExtra(s){$('#ne').value=s.eid||'';for(const[i,k]of XF)$(i).value=s[k]||''}
+function clearExtra(){for(const[i]of XF)$(i).value='';$('#nh').value=fI(Date.now());$('#ne').value=peekEid()}
+function extraFields(){
+  const v=i=>$(i).value.trim(),gt=v('#gt'),gn=v('#gn').toUpperCase().split(' ').join(''),ba=v('#ba').split(' ').join(''),ifsc=v('#bi').toUpperCase(),ep=v('#ep');
+  if(gn&&!gt){toast('Choose the government ID type.');return null}
+  if(gt==='Aadhaar'&&gn&&!/^\d{12}$/.test(gn)){toast('Aadhaar number must be 12 digits.');return null}
+  if(gt==='PAN'&&gn&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(gn)){toast('PAN looks wrong. Example: ABCDE1234F');return null}
+  if(ba&&!/^\d{9,18}$/.test(ba)){toast('Account number should be 9 to 18 digits.');return null}
+  if(ifsc&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)){toast('IFSC code looks wrong. It has 11 characters.');return null}
+  if(ep&&ep.replace(/\D/g,'').length<10){toast('Enter a 10 digit phone number.');return null}
+  return{shift:v('#ns'),hired:v('#nh'),dob:v('#nd'),blood:v('#nb'),gt,gn,bh:v('#bh'),bn:v('#bn'),ba,bi:ifsc,ac:v('#ac'),ap:v('#ap'),en:v('#en'),ep}
+}
+function mask(v){v=String(v||'');return v.length>4?'•'.repeat(v.length-4)+v.slice(-4):v}
+function detail(s){
+  const r=(k,v)=>v?`<div><span class="mute">${k}:</span> ${esc(v)}</div>`:'';
+  const dt=t=>t?new Date(t+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+  return`<div class="dt">${r('Shift',slotLabel(s.shift))}${r('Hired',dt(s.hired))}${r('Born',dt(s.dob))}${r('Blood group',s.blood)}${r(s.gt||'Govt ID',mask(s.gn))}${r('Bank',[s.bh,s.bn].filter(Boolean).join(', '))}${r('Account',mask(s.ba))}${r('IFSC',s.bi)}${r('Current address',s.ac)}${r('Permanent address',s.ap)}${r('Emergency contact',[s.en,s.ep].filter(Boolean).join(', '))}</div>`;
+}
+
+/* ---- edit staff ---- */
+function endEdit(){editId=null;['#nn','#nr','#na'].forEach(i=>$(i).value='');$('#np').value='monthly';$('#nal').textContent=rl.monthly;$('#fh').textContent='Add staff member';$('#fb').textContent='Add staff member';$('#fc').hidden=true;clearExtra()}
+function startEdit(id){const s=S.staff.find(x=>x.id===id);if(!s)return;editId=id;$('#nn').value=s.name;$('#nr').value=s.role||'';$('#np').value=s.type;$('#nal').textContent=rl[s.type];$('#na').value=s.rate;$('#fh').textContent='Edit '+s.name;$('#fb').textContent='Save changes';$('#fc').hidden=false;fillExtra(s);$('#fh').scrollIntoView({block:'start'});$('#nn').focus()}
+
+/* ---- owner lock ---- */
+async function hsh(p,salt){const d=salt+':'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(d));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of d)h=((h<<5)+h+c.charCodeAt(0))|0;return'x'+h}}
+function lockView(m){
+  mode=m;const set=m!=='enter';
+  for(const k of['punch','req','staff','rep'])$('#t-'+k).hidden=true;
+  const L=$('#t-lock');L.hidden=false;
+  L.innerHTML=`<h2>${m==='enter'?(tab==='req'?'Manager or owner access':'Owner access'):m==='change'?'Change owner PIN':m==='mgr'?'Set manager PIN':'Set an owner PIN'}</h2><div class="card"><p class="mute">${m==='enter'?(tab==='req'?'Enter the manager PIN or the owner PIN to review requests.':'Staff details and salaries are visible only after you enter the owner PIN.'):m==='mgr'?'Choose a PIN for the manager (4 to 8 digits). It opens only the Requests tab.':'Choose a PIN of 4 to 8 digits. You’ll need it to see staff and salary details.'}</p><label for="p1">${set?'New PIN':'PIN'}</label><input id="p1" type="password" inputmode="numeric" autocomplete="off" maxlength="8">${set?'<label for="p2">Confirm PIN</label><input id="p2" type="password" inputmode="numeric" autocomplete="off" maxlength="8">':''}<div id="pe" style="color:var(--red);margin-top:8px;font-size:14px"></div><button class="btn" style="width:100%;margin-top:12px" data-a="${set?'setpin':'unlock'}">${set?'Save PIN':'Unlock'}</button>${m==='enter'?'<p class="mute" style="margin:14px 0 0">Forgot the PIN? Clearing this page’s site data in the browser settings resets it, but also erases all records. Keep a backup.</p>':''}</div>`;
+}
+async function setPin(){
+  const a=$('#p1').value,b=$('#p2').value;
+  if(!/^\d{4,8}$/.test(a)){$('#pe').textContent='Use 4 to 8 digits.';return}
+  if(a!==b){$('#pe').textContent='The two PINs don’t match.';return}
+  const salt=Math.random().toString(36).slice(2),h=await hsh(a,salt);
+  if(mode==='mgr'){
+    if(S.pin&&await hsh(a,S.pin.s)===S.pin.h){$('#pe').textContent='Use a different PIN from the owner PIN.';return}
+    S.mpin={s:salt,h};save();toast('Manager PIN saved');show(tab);return;
+  }
+  S.pin={s:salt,h};save();role='owner';toast('PIN saved');show(tab);
+}
+async function tryUnlock(){
+  if(Date.now()<until){$('#pe').textContent='Too many attempts. Wait '+Math.ceil((until-Date.now())/1000)+' seconds.';return}
+  const p=$('#p1').value,need=tab==='req'?1:2;let r=0;
+  if(S.pin&&await hsh(p,S.pin.s)===S.pin.h)r=2;
+  else if(S.mpin&&await hsh(p,S.mpin.s)===S.mpin.h)r=1;
+  if(r>=need){role=r===2?'owner':'manager';fails=0;show(tab)}
+  else if(r){$('#pe').textContent='This tab needs the owner PIN.';$('#p1').value=''}
+  else{fails++;if(fails>=5)until=Date.now()+30000*(fails-4);$('#pe').textContent='Wrong PIN.';$('#p1').value=''}
+}
+function lockNow(){role='';show('punch')}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='p1'||e.target.id==='p2')){const b=$('#t-lock [data-a]');if(b)b.click()}});
+
+/* ---- backup ---- */
+async function bkCopy(){
+  const t=JSON.stringify({v:1,staff:S.staff,punches:S.punches.map(p=>({id:p.id,sid:p.sid,t:p.t,type:p.type})),set:S.set,adj:S.adj,adv:S.adv,seq:S.seq,eidv:S.eidv,reqs:S.reqs,shifts:S.shifts});
+  $('#bk').value=t;try{await navigator.clipboard.writeText(t);toast('Backup copied')}catch(e){$('#bk').select();toast('Select and copy the backup text.')}
+}
+function bkRestore(){
+  const b=$('[data-a="bkrest"]');
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to replace all data';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Restore from text'}},4000);return}
+  try{const o=JSON.parse($('#bk').value);if(!Array.isArray(o.staff)||!Array.isArray(o.punches))throw 0;S.staff=o.staff;S.eidv=o.eidv;S.seq=o.seq||0;fixEids();S.punches=o.punches;S.set=Object.assign(S.set,o.set||{});S.adj=o.adj||{};S.adv=Array.isArray(o.adv)?o.adv:[];S.reqs=Array.isArray(o.reqs)?o.reqs:[];S.shifts=Array.isArray(o.shifts)?o.shifts:[];sel=null;save();renderStaff();toast('Backup restored')}
+  catch(e){toast('That text isn’t a valid backup.')}
+  delete b.dataset.arm;b.textContent='Restore from text';
+}
+
+/* ---- salary period and advances ---- */
+function period(m){const[y,mo]=m.split('-').map(Number),d=S.set.start||1;return{a:new Date(y,mo-1,d).getTime(),b:new Date(y,mo,d).getTime()}}
+function payDate(m){const e=new Date(period(m).b-1);return new Date(e.getFullYear(),e.getMonth()+1,S.set.pay||10)}
+function advOf(sid,m){const P=period(m);return S.adv.filter(x=>x.sid===sid&&x.t>=P.a&&x.t<P.b).reduce((a,x)=>a+x.amt,0)}
+function defMonth(){const n=new Date(),c=[ym(new Date(n.getFullYear(),n.getMonth()-1,1)),ym(n)];return c.find(m=>payDate(m).getTime()+864e5>Date.now())||c[1]}
+function advCard(m){
+  if(!S.staff.length)return'';
+  const P=period(m),list=S.adv.filter(x=>x.t>=P.a&&x.t<P.b).sort((a,b)=>b.t-a.t);
+  const d=Date.now()>=P.a&&Date.now()<P.b?new Date():new Date(P.a),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return`<div class="card"><h3 style="margin-top:0">Advances</h3>
+  <label for="ad-s">Staff member</label><select id="ad-s">${S.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
+  <div class="row"><div><label for="ad-a">Amount (₹)</label><input id="ad-a" type="number" inputmode="decimal" min="1"></div><div><label for="ad-d">Date</label><input id="ad-d" type="date" value="${iso}"></div></div>
+  <label for="ad-n">Note (optional)</label><input id="ad-n" autocomplete="off">
+  <button class="btn" style="width:100%;margin-top:12px" data-a="addadv">Add advance</button>
+  <div style="margin-top:12px">${list.length?list.map(x=>`<div class="li"><div class="g"><b>${esc((S.staff.find(s=>s.id===x.sid)||{name:'Removed'}).name)}</b><div class="mute">${fD(x.t)}${x.n?': '+esc(x.n):''}</div></div><b>${inr(x.amt)}</b><button class="btn ghost sm" data-deladv="${x.id}">Delete</button></div>`).join(''):'<span class="mute">No advances in this period.</span>'}</div></div>`;
+}
+function addAdv(){
+  const a=+$('#ad-a').value,dv=$('#ad-d').value;
+  if(!(a>0)){toast('Enter the advance amount.');return}
+  if(!dv){toast('Choose the date.');return}
+  const[y,mo,d]=dv.split('-').map(Number),t=new Date(y,mo-1,d,12).getTime(),P=period($('#mo').value);
+  S.adv.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),sid:$('#ad-s').value,t,amt:a,n:$('#ad-n').value.trim()});save();renderRep();
+  toast(t>=P.a&&t<P.b?'Advance added':'Saved, but that date is outside the period shown.');
+}
+function delAdv(id){S.adv=S.adv.filter(x=>x.id!==id);save();renderRep()}
+
+/* ---- CSV export ---- */
+const NL=String.fromCharCode(10),pad2=n=>String(n).padStart(2,'0');
+const fI=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const fH=t=>{const d=new Date(t);return pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const nmOf=id=>(S.staff.find(s=>s.id===id)||{name:'Removed'}).name;
+const cq=v=>{v=v==null?'':v;if(typeof v==='string'&&v&&'=+-@'.includes(v[0]))v="'"+v;v=String(v);return v.includes(',')||v.includes('"')||v.includes(NL)?'"'+v.split('"').join('""')+'"':v};
+const toCsv=rows=>String.fromCharCode(65279)+rows.map(r=>r.map(cq).join(',')).join(NL);
+async function dl(name,rows){
+  const P=window.Capacitor&&Capacitor.Plugins,data=toCsv(rows);
+  try{
+    if(P&&P.Filesystem&&P.Share){
+      const w=await P.Filesystem.writeFile({path:name,data,directory:'CACHE',encoding:'utf8'});
+      await P.Share.share({title:name,files:[w.uri],dialogTitle:'Save or send the CSV'});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+    }
+    toast('CSV ready');
+  }catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast('Couldn’t save the file.')}
+}
+function dayCsv(iso){
+  if(!iso){toast('Choose a date.');return}
+  const[y,mo,d]=iso.split('-').map(Number),a=new Date(y,mo-1,d).getTime(),b=new Date(y,mo-1,d+1).getTime();
+  const rows=[['Employee ID','Staff','Role','Date','In','Out','Hours','Status']];
+  for(const s of S.staff){
+    const q=sessions(s.id),L=q.out.filter(x=>x.a>=a&&x.a<b).map(x=>[fH(x.a),fH(x.b),((x.b-x.a)/36e5).toFixed(2)]);
+    if(q.open&&q.open.t>=a&&q.open.t<b)L.push([fH(q.open.t),'Still in','']);
+    if(L.length)L.forEach(l=>rows.push([s.eid,s.name,s.role||'',iso,...l,'Present']));else rows.push([s.eid,s.name,s.role||'',iso,'','','0','Absent']);
+  }
+  dl('attendance-'+iso+'.csv',rows);
+}
+function salCsv(){
+  const m=$('#mo').value,P=period(m),pd=payDate(m);
+  const rows=[['Employee ID','Staff','Role','Pay type','Rate','Period','Pay day','Days','Hours','Overtime hours','Pay for time worked','Overtime pay','Advances','Other deduction','Net pay']];
+  for(const s of S.staff){const c=calc(s,m);rows.push([s.eid,s.name,s.role||'',s.type,s.rate,fI(P.a)+' to '+fI(P.b-1),fI(pd.getTime()),c.full,c.hrs.toFixed(2),c.otH.toFixed(2),Math.round(c.base),Math.round(c.otPay),Math.round(c.adv),Math.round(c.other),Math.round(c.net)])}
+  dl('salary-'+m+'.csv',rows);
+}
+function logCsv(){
+  const m=$('#mo').value,P=period(m),rows=[['Staff','Date','Time','Type']];
+  S.punches.filter(p=>p.t>=P.a&&p.t<P.b).forEach(p=>rows.push([nmOf(p.sid),fI(p.t),fH(p.t),p.type==='in'?'In':'Out']));
+  dl('punches-'+m+'.csv',rows);
+}
+function advCsv(){
+  const m=$('#mo').value,P=period(m),rows=[['Staff','Date','Amount','Note']];
+  S.adv.filter(x=>x.t>=P.a&&x.t<P.b).sort((a,b)=>a.t-b.t).forEach(x=>rows.push([nmOf(x.sid),fI(x.t),x.amt,x.n||'']));
+  dl('advances-'+m+'.csv',rows);
+}
+function exportCard(){
+  return`<h3>Download CSV</h3><div class="card"><label for="xd" style="margin-top:0">Attendance for a day</label><div class="row"><input id="xd" type="date" value="${fI(Date.now())}"><button class="btn ghost" data-a="x-day">Day CSV</button></div><p class="mute">The buttons below use the salary period shown above.</p><div class="row"><button class="btn ghost sm" data-a="x-sal">Salary CSV</button><button class="btn ghost sm" data-a="x-log">Punch log CSV</button></div><button class="btn ghost sm" style="margin-top:10px" data-a="x-adv">Advances CSV</button></div>`;
+}
+
+/* ---- report ---- */
+function renderRep(){
+  const m=$('#mo').value;if(!m)return;const P=period(m),pd=payDate(m);let tot=0,html=`<div class="card"><b>${fD(P.a)} to ${fD(P.b-1)}</b><div class="mute">Pay day: ${pd.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}${Date.now()<P.b?'. This period is still running.':''}</div></div>`+advCard(m),txt=`Woking Panda Frying Dragon, Dahisar Kandarpada\nSalary ${m}\n`;
+  if(!S.staff.length){$('#rep').innerHTML='<div class="card mute">Add staff first, then punch in and out to see salaries here.</div>';return}
+  for(const s of S.staff){
+    const c=calc(s,m);tot+=c.net;txt+=`${s.name}: ${c.full} days, ${c.hrs.toFixed(1)} h, advances ${inr(c.adv)}, net ${inr(c.net)}\n`;
+    html+=`<div class="card"><b style="font-size:18px">${esc(s.name)}</b> <span class="mute">${esc(s.role||'')}</span>
+    <div class="stat"><div><b>${c.full}</b><span class="mute">days</span></div><div><b>${c.hrs.toFixed(1)}</b><span class="mute">hours</span></div><div><b>${c.otH.toFixed(1)}</b><span class="mute">overtime h</span></div></div>
+    <div class="li"><div class="g">Pay for time worked</div><div>${inr(c.base)}</div></div>
+    <div class="li"><div class="g">Overtime</div><div>${inr(c.otPay)}</div></div>
+    <div class="li"><div class="g">Advances taken</div><div>−${inr(c.adv)}</div></div>
+    <div class="li"><div class="g"><label style="margin:0" for="d${s.id}">Other deduction (₹)</label></div><div style="width:110px"><input id="d${s.id}" type="number" inputmode="decimal" min="0" value="${c.other||''}" data-adj="${m}|${s.id}"></div></div>
+    ${c.miss?`<div class="mute" style="margin-top:6px">${c.miss} missed punch-out${c.miss>1?'s':''} not approved. Counted as absent until the manager approves.</div>`:''}<div class="net"><span>Net pay</span><b>${inr(c.net)}</b></div>${c.net<0?'<div class="mute">Advances are more than this period’s pay. Carry the balance to the next period.</div>':''}</div>`;
+  }
+  html+=`<div class="card tot"><div class="mute">Total payroll for ${m}</div><b style="font:700 30px 'Bricolage Grotesque',sans-serif">${inr(tot)}</b><div style="margin-top:12px"><button class="btn ghost sm" style="color:#fff;border-color:#9fc4bf" data-a="copy">Copy summary</button></div></div>`;
+  const lg=S.punches.filter(p=>p.t>=P.a&&p.t<P.b).reverse();
+  html+=exportCard()+`<h3>Punch log</h3><div class="card">${lg.length?lg.map(p=>row(p,true)).join(''):'<span class="mute">No punches this month.</span>'}</div>`;
+  $('#rep').innerHTML=html;renderRep.txt=txt+'Total: '+inr(tot);
+}
+async function copy(){
+  const t=renderRep.txt||'';
+  try{await navigator.clipboard.writeText(t);toast('Summary copied')}
+  catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Summary copied')}catch(x){toast('Couldn’t copy on this device.')}}
+}
+
+/* ---- wiring ---- */
+function show(t){
+  tab=t;if(t==='punch')role='';const need=t==='req'?1:2,gate=t!=='punch'&&rankOf()<need;$('#t-lock').hidden=!gate;for(const k of['punch','req','staff','rep'])$('#t-'+k).hidden=gate||k!==t;if(gate){openId=null;$('#slist').innerHTML='';$('#rep').innerHTML='';$('#reqs').innerHTML='';lockView(S.pin?'enter':'set')}
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  if(t==='punch'){renderPunch();startCam()}else stopCam();
+  if(!gate){if(t==='staff')renderStaff();if(t==='rep')renderRep();if(t==='req')renderReq()}window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab)show(d.tab);
+  else if(d.sel){sel=d.sel;renderPunch()}
+  else if(b.id==='go')pressGo();
+  else if(b.id==='retry')startCam();else if(b.id==='nat'){if(sel)$('#f').click();else toast('Pick your name first.')}
+  else if(d.a==='add')addStaff();else if(d.a==='cancel')endEdit();else if(d.ed)startEdit(d.ed);else if(d.dt){openId=openId===d.dt?null:d.dt;renderStaff()}else if(d.a==='sameadr')$('#ap').value=$('#ac').value;else if(d.a==='x-day')dayCsv($('#xd').value);else if(d.a==='x-sal')salCsv();else if(d.a==='x-log')logCsv();else if(d.a==='x-adv')advCsv();else if(d.a==='addadv')addAdv();else if(d.deladv)delAdv(d.deladv);else if(d.a==='lock')lockNow();else if(d.a==='chpin')lockView('change');else if(d.a==='mgrpin')lockView('mgr');else if(d.a==='saveshift')saveShift();else if(d.a==='cancelshift')endShEdit();else if(d.she)editShift(d.she);else if(d.shd)delShift(d.shd,b);else if(d.a==='yes'){closeModal();go()}else if(d.a==='no')closeModal();else if(d.a==='sendmiss')sendMiss();else if(d.rq)decide(d.rq);else if(d.a==='bkcopy')bkCopy();else if(d.a==='bkrest')bkRestore();else if(d.a==='unlock')tryUnlock();else if(d.a==='setpin')setPin();
+  else if(d.a==='copy')copy();
+  else if(d.ot){const s=S.staff.find(x=>x.id===d.ot);s.noOt=!s.noOt;save();renderStaff()}
+  else if(d.rm){
+    if(b.dataset.arm){if(editId===d.rm)endEdit();S.staff=S.staff.filter(x=>x.id!==d.rm);S.punches=S.punches.filter(p=>p.sid!==d.rm);S.adv=S.adv.filter(x=>x.sid!==d.rm);S.reqs=S.reqs.filter(r=>r.sid!==d.rm);if(sel===d.rm)sel=null;save();renderStaff()}
+    else{b.dataset.arm=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Remove'}},3000)}
+  }
+  else if(d.delp){S.punches=S.punches.filter(p=>p.id!==d.delp);S.reqs=S.reqs.filter(r=>r.inId!==d.delp);save();renderRep()}
+});
+document.addEventListener('change',e=>{
+  const i=e.target;
+  if(i.dataset.s){const v=+i.value;if(v>0){S.set[i.dataset.s]=v;save()}}
+  else if(i.dataset.adj){S.adj[i.dataset.adj]=+i.value||0;save();renderRep()}
+  else if(i.id==='mo')renderRep();
+  else if(i.id==='np')$('#nal').textContent=rl[i.value];
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCam();role=''}else if(tab==='punch')startCam();else show(tab)});
+function tick(){const n=new Date();$('#clk').textContent=n.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',second:'2-digit'});$('#dt').textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});if(tab==='punch'&&n.getSeconds()%30===0)renderPunch()}
+fillShiftSelect();$('#mo').value=defMonth();tick();setInterval(tick,1000);show('punch');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
